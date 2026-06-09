@@ -5,14 +5,69 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-primary: #145c48;
+  --color-secondary: #00bf62;
+  --color-danger: #f70000;
+
+  --color-text-primary: white;
+  --color-text-secondary: black;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer components {
+  .main-panel {
+    @apply min-h-screen flex flex-col md:flex-row;
+  }
+  .left-section {
+    @apply w-full md:w-1/2 flex flex-col justify-center items-center md:items-start
+    bg-primary text-white px-6 md:px-16 py-16 md:py-0
+    relative overflow-hidden text-center md:text-left;
+  }
+  .right-section {
+    @apply w-full md:w-1/2 flex items-center justify-center bg-white px-6 py-12 md:py-0;
+  }
+
+  .forms {
+    @apply w-full flex flex-col gap-4;
+  }
+
+  .card {
+    @apply w-full max-w-sm flex flex-col items-center p-6 md:p-8 rounded-xl shadow-lg border border-gray-100;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-text-primary px-4 py-2 rounded-lg hover:bg-primary hover:text-text-secondary transition;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-text-primary px-4 py-2 rounded-lg hover:bg-primary hover:text-text-secondary transition;
+  }
+
+  .btn-danger {
+    @apply bg-danger text-white px-4 py-2 rounded-lg hover:bg-danger/75 hover:text-text-secondary transition;
+  }
+
+  .title {
+    @apply text-4xl md:text-6xl font-extrabold drop-shadow-md z-10;
+  }
+
+  .heading {
+    @apply text-xl md:text-2xl font-bold text-primary mb-6 text-center;
+  }
+
+  .sub-heading {
+    @apply text-base md:text-lg mt-3 md:mt-4 z-10;
+  }
+  .input-field {
+    @apply w-full px-4 py-2 border text-black border-gray-300 rounded-md
+    focus:outline-none focus:ring-2 focus:ring-primary;
+  }
+  .page-heading {
+    @apply w-full h-full justify-center items-center content-center border border-red-500
+  }
+}
+
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
@@ -23,4 +78,4 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
+} */
